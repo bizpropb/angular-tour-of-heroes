@@ -1,29 +1,21 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Hero } from '../hero';
 import { HeroService } from '../hero.service';
-import { MessageService } from '../message.service';
-import { HeroDetail } from '../hero-detail/hero-detail';
 
 @Component({
   selector: 'app-heroes',
-  imports: [HeroDetail],
+  imports: [RouterLink],
   templateUrl: './heroes.html',
   styleUrl: './heroes.scss'
 })
 export class Heroes implements OnInit {
   heroes: Hero[] = [];
-  selectedHero?: Hero;
 
   private heroService = inject(HeroService);
-  private messageService = inject(MessageService);
 
   ngOnInit(): void {
     this.getHeroes();
-  }
-
-  onSelect(hero: Hero): void {
-    this.selectedHero = hero;
-    this.messageService.add(`HeroesComponent: Selected hero id=${hero.id}`);
   }
 
   getHeroes(): void {
