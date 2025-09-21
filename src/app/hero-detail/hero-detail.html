@@ -1,0 +1,18 @@
+@if (hero(); as hero) {
+  <div>
+    <h2>{{hero.name | uppercase}} Details</h2>
+    <div>id: {{hero.id}}</div>
+    <div>name: {{hero.name}}</div>
+    <div>superpower: {{hero.superpower}}</div>
+
+    <div>
+      <label for="hero-name">Hero name: </label>
+      <input id="hero-name" [(ngModel)]="hero.name" placeholder="name">
+    </div>
+
+    <div>
+      <label for="hero-superpower">Superpower: </label>
+      <input id="hero-superpower" [(ngModel)]="hero.superpower" placeholder="Enter superpower">
+    </div>
+  </div>
+}
