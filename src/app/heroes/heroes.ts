@@ -1,25 +1,24 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
 import { Hero } from '../hero';
 import { HeroService } from '../hero.service';
+import { HeroItem } from '../hero-item/hero-item';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-heroes',
-  imports: [RouterLink],
+  imports: [HeroItem, AsyncPipe],
   templateUrl: './heroes.html',
   styleUrl: './heroes.scss'
 })
-export class Heroes implements OnInit {
-  heroes: Hero[] = [];
-
+export class Heroes {
   private heroService = inject(HeroService);
+  private router = inject(Router);
 
-  ngOnInit(): void {
-    this.getHeroes();
-  }
+  heroes$: Observable<Hero[]> = this.heroService.getHeroes();
 
-  getHeroes(): void {
-    this.heroService.getHeroes()
-        .subscribe(heroes => this.heroes = heroes);
+  onHeroClick(heroId: number): void {
+    this.router.navigate(['/detail', heroId]);
   }
 }
