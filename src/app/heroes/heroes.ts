@@ -12,6 +12,7 @@ import { Hero } from '../hero';
 export class Heroes {
   hero: Hero = {
     id: 1,
-    name: 'Windstorm'
+    name: 'Windstorm',
+    superpower: 'Wind Control'
   };
 }

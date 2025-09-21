@@ -1,8 +1,14 @@
 <h2>{{hero.name | uppercase}} Details</h2>
 <div><span>id: </span>{{hero.id}}</div>
 <div><span>name: </span>{{hero.name}}</div>
+<div><span>superpower: </span>{{hero.superpower}}</div>
 
 <div>
   <label for="name">Hero name: </label>
   <input id="name" [(ngModel)]="hero.name" placeholder="name">
+</div>
+
+<div>
+  <label for="superpower">Superpower: </label>
+  <input id="superpower" [(ngModel)]="hero.superpower" placeholder="Enter superpower">
 </div>
